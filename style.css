@@ -1,0 +1,154 @@
+:root {
+  --accent: #4facfe;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --glass: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-gradient);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+h1 span { color: var(--accent); }
+
+/* Search Bar Styling */
+.search-box {
+  display: flex;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 14px;
+  flex: 1;
+  max-width: 500px;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  padding: 10px 15px;
+  color: white;
+  flex: 1;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search-box button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.search-box button:hover { opacity: 0.9; }
+
+/* Dashboard Layout */
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 25px;
+}
+
+.weather-card, .map-section {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+}
+
+.weather-card h2, .map-section h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+/* Weather Tiles */
+.weather-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-tile {
+  background: rgba(255,255,255,0.03);
+  padding: 15px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-tile.highlight .value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.label { font-size: 0.75rem; color: #64748b; margin-bottom: 4px; }
+.value { font-size: 1.1rem; font-weight: 600; }
+
+/* Map Section */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.live-indicator {
+  font-size: 0.7rem;
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+#map {
+  width: 100%;
+  height: 500px;
+  border-radius: 18px;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+}
+
+/* Mobile Responsive */
+@media (max-width: 850px) {
+  header { flex-direction: column; text-align: center; }
+  .dashboard-content { grid-template-columns: 1fr; }
+}

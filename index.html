@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather & Track</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Weather <span>&</span> Location</h1>
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Search city..." />
+        <button id="searchBtn">Update View</button>
+      </div>
+    </header>
+
+    <div id="message" class="message"></div>
+
+    <main class="dashboard-content">
+      <section id="weatherResult" class="weather-card">
+        <h2>Live Conditions</h2>
+        <div class="weather-grid">
+          <div class="info-tile">
+            <span class="label">City</span>
+            <span id="cityName" class="value">-</span>
+          </div>
+          <div class="info-tile highlight">
+            <span class="label">Temperature</span>
+            <span id="temperature" class="value">-</span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Description</span>
+            <span id="description" class="value">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section">
+        <div class="section-header">
+          <h2>Satellite Tracking</h2>
+          <span class="live-indicator">LIVE</span>
+        </div>
+        <div id="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script
+    src="https://maps.googleapis.com/maps/api/js?key=API_SECRET_KEY&loading=async&callback=initMap"
+    async
+    defer>
+  </script>
+</body>
+</html>
